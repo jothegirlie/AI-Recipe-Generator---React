@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.local
+keyi.env
+APIkey.md
+dist/
+build/

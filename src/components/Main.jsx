@@ -15,6 +15,21 @@ export default function Main() {
     
     const[isloading, setIsLoading] = React.useState(false);
 
+    const recipeSection=React.useRef(null)
+
+ React.useEffect(() => {
+        if (recipe !== "" && recipeSection.current !== null) {
+            // recipeSection.current.scrollIntoView({behavior: "smooth"})
+            const yCoord = recipeSection.current.getBoundingClientRect().top + window.scrollY
+            window.scroll({
+                top: yCoord,
+                behavior: "smooth"
+            })
+        }
+    }, [recipe])
+
+
+
 async function onGet(){
 setRecipeShow(prev => !prev)  
 setIsLoading(true);
@@ -29,7 +44,6 @@ setRecipe(result);
         const newIngredient = formData.get("ingredient")
         setIngredients(prevIngredients => [...prevIngredients, newIngredient])
     }
-
 
 
 
@@ -48,7 +62,7 @@ setRecipe(result);
 
 
             
-<IngredientList ingredient={ingredients} toggle={onGet} />
+<IngredientList ref={recipeSection} ingredient={ingredients} toggle={onGet} />
 
 { isloading && <Spinner />}
 

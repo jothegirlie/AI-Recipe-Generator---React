@@ -16,7 +16,7 @@ export async function getRecipeFromMistral(ingredientsArr) {
       messages: [
         {
           role: "system",
-          content: "You are a cooking assistant that suggests recipes using given ingredients. Format the answer in markdown."
+          content: "You are a cooking assistant that suggests recipes using given ingredients. You can add a few ingredients to make a good tasting meal but not too many. Format the answer in markdown."
         },
         {
           role: "user",
